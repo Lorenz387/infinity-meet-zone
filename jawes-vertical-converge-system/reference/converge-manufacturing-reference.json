@@ -1,0 +1,151 @@
+{
+  "declaration_contract": "jvcs.enterprise_declaration",
+  "contract_version": "0.1",
+  "enterprise": {
+    "name": "Converge Manufacturing Reference",
+    "industry_family": "MANUFACTURING",
+    "description": "Vollstaendig synthetisches Referenzunternehmen. Keine Verbindung zu einem realen Unternehmen."
+  },
+  "departments": [
+    {
+      "key": "management",
+      "name": "Management",
+      "kind": "MANAGEMENT"
+    },
+    {
+      "key": "engineering",
+      "name": "Engineering",
+      "kind": "ENGINEERING"
+    },
+    {
+      "key": "production",
+      "name": "Production",
+      "kind": "PRODUCTION"
+    },
+    {
+      "key": "logistics",
+      "name": "Logistics",
+      "kind": "LOGISTICS"
+    },
+    {
+      "key": "finance",
+      "name": "Finance",
+      "kind": "FINANCE"
+    },
+    {
+      "key": "quality",
+      "name": "Quality",
+      "kind": "QUALITY"
+    }
+  ],
+  "blueprints": [
+    {
+      "key": "bp-enterprise",
+      "name": "Enterprise Computer Blueprint",
+      "attributes": {
+        "purpose": "Unternehmensweite Arbeitsumgebung",
+        "computer_type": "SYNTHETIC_ENTERPRISE_COMPUTER",
+        "resource_requirements": {
+          "cpu_units": 2,
+          "memory_gib": 4
+        },
+        "application_refs": [
+          "enterprise-structure-view"
+        ],
+        "capability_refs": [
+          "enterprise.structure.inspect"
+        ],
+        "permission_requirements": [
+          "enterprise.objects.read"
+        ],
+        "network_requirements": "LOCAL_ONLY",
+        "recovery_contract": {
+          "strategy": "RESTORE_LAST_VALID_DEFINITION"
+        },
+        "workspace_kinds": [
+          "DEPARTMENT_WORKSPACE"
+        ]
+      }
+    },
+    {
+      "key": "bp-department",
+      "name": "Department Computer Blueprint",
+      "attributes": {
+        "purpose": "Fachliche Abteilungsumgebung",
+        "computer_type": "SYNTHETIC_DEPARTMENT_COMPUTER",
+        "resource_requirements": {
+          "cpu_units": 6,
+          "memory_gib": 12
+        },
+        "application_refs": [
+          "department-workspace"
+        ],
+        "capability_refs": [
+          "department.work.plan",
+          "department.objects.inspect"
+        ],
+        "permission_requirements": [
+          "department.objects.read",
+          "department.objects.write"
+        ],
+        "network_requirements": "LOCAL_ONLY",
+        "recovery_contract": {
+          "strategy": "RESTORE_LAST_VALID_DEFINITION"
+        },
+        "workspace_kinds": [
+          "DEPARTMENT_WORKSPACE"
+        ]
+      }
+    }
+  ],
+  "computers": [
+    {
+      "key": "pc-enterprise",
+      "name": "Enterprise Computer",
+      "blueprint": "bp-enterprise",
+      "target_state": "REGISTERED"
+    },
+    {
+      "key": "pc-a-engineering",
+      "name": "Engineering Department Computer",
+      "blueprint": "bp-department",
+      "department": "engineering",
+      "attributes": {
+        "resource_requirements": {
+          "cpu_units": 4,
+          "memory_gib": 8
+        }
+      },
+      "target_state": "REGISTERED"
+    },
+    {
+      "key": "pc-b-production",
+      "name": "Production Department Computer",
+      "blueprint": "bp-department",
+      "department": "production",
+      "attributes": {
+        "resource_requirements": {
+          "cpu_units": 6,
+          "memory_gib": 12
+        }
+      },
+      "target_state": "REGISTERED"
+    },
+    {
+      "key": "pc-c-finance",
+      "name": "Finance Department Computer",
+      "blueprint": "bp-department",
+      "department": "finance",
+      "attributes": {
+        "resource_requirements": {
+          "cpu_units": 4,
+          "memory_gib": 8
+        },
+        "permission_requirements": [
+          "department.objects.read"
+        ]
+      },
+      "target_state": "REGISTERED"
+    }
+  ]
+}
